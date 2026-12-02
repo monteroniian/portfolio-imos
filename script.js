@@ -41,32 +41,32 @@ const PROJECTS = [
   {
     id: 'cursosmi',
     name: 'CursosMi · Plataforma Educativa',
-    short: 'LMS Full-Stack + Mercado Pago',
+    short: 'LMS Full-Stack + Mercado Pago + Render',
     category: 'web',
-    categoryLabel: 'FULL-STACK',
+    categoryLabel: 'FULL-STACK · RENDER',
     school: false,
     featured: true,
-    status: 'Producción · Docker',
+    status: 'En vivo · Render',
     icon: 'fa-solid fa-graduation-cap',
     color: '#22c55e',
     b1: '#082c26',
     b2: '#112142',
-    tagline: 'Plataforma integral de cursos online con autenticación segura, pasarela Mercado Pago y despliegue Docker.',
+    tagline: 'Plataforma integral de cursos online desplegada en Render con 10 módulos en video, Mercado Pago y diplomas QR.',
     description:
-      'Aplicación web full-stack construida con Vanilla JS ES Modules en frontend y Node.js + Express + SQLite3 en backend. Incluye seguridad de producción, envío de correos con Nodemailer y documentación técnica lista para deploy.',
+      'Aplicación web full-stack construida con Vanilla JS ES Modules en frontend y Node.js + Express + SQLite3 en backend, corriendo en producción sobre Render. Incluye aula virtual con 10 clases en video desde Google Drive, exámenes evaluativos, carpeta de campo, pasarela Mercado Pago Checkout Pro, panel de administración con acceso total sin pago y certificados digitales verificables por QR.',
     features: [
-      'Autenticación de usuarios y roles con bcryptjs',
-      'Integración de pagos con Mercado Pago',
-      'Protección contra fuerza bruta (Rate Limit) y Helmet HTTP',
-      'Notificaciones automáticas por email (Nodemailer)'
+      'Autenticación con roles (Admin con acceso total automático, Creador y Alumno)',
+      'Pagos automáticos con Mercado Pago Checkout Pro + Webhook IPN y transferencia manual',
+      'Aula virtual con 10 videos embebidos desde Google Drive, quizzes y bitácora',
+      'Certificados digitales con código QR verificable y seguridad Helmet + Rate Limit'
     ],
     architecture: [
-      'Backend REST en Node.js + Express + SQLite3',
-      'Contenerización completa con Dockerfile y docker-compose',
-      'Variables de entorno seguras (.env) y guía de deploy',
-      'Generación de documentación técnica automatizada'
+      'Backend REST en Node.js + Express + SQLite3 desplegado en Render',
+      'Frontend modular ES6 sin frameworks pesados (SPA con hash routing)',
+      'Contenerización completa lista para Docker y render.yaml',
+      'Variables de entorno seguras sin credenciales expuestas en el repositorio'
     ],
-    tags: ['Node.js', 'Express', 'SQLite3', 'Mercado Pago', 'Docker', 'Helmet'],
+    tags: ['Node.js', 'Express', 'SQLite3', 'Mercado Pago', 'Render', 'Docker', 'Helmet'],
     repo: 'https://github.com/monteroniian/cursosmi-plataforma',
     repoLabel: 'monteroniian/cursosmi-plataforma'
   },
@@ -662,33 +662,33 @@ const PROJECTS = [
   },
   {
     id: 'mis-notas',
-    name: 'Mis Notas · App Base de Datos',
-    short: 'CRUD web de notas en JS',
+    name: 'Mis Notas · Notas de Estudiantes (Firebase)',
+    short: 'Firebase Auth + Firestore + Roles',
     category: 'web',
-    categoryLabel: 'ESCUELA ET5 · DATOS',
+    categoryLabel: 'ESCUELA ET5 · FIREBASE',
     school: true,
-    featured: false,
-    status: 'EEST N°5',
+    featured: true,
+    status: 'En vivo · Render + Firebase',
     icon: 'fa-solid fa-note-sticky',
     color: '#eab308',
     b1: '#302408',
     b2: '#141c33',
-    tagline: 'Aplicación web minimalista de notas con operaciones CRUD y persistencia en el navegador.',
+    tagline: 'Aplicación web conectada a Firebase Auth y Cloud Firestore para consultar y gestionar notas de estudiantes en tiempo real.',
     description:
-      'Práctica de la materia Base de Datos implementada como app web liviana para crear, editar, listar y eliminar notas de forma instantánea.',
+      'Sistema de gestión de notas de estudiantes conectado a Firebase (proyecto notas-6b740) y desplegado en Render. Al registrarse con cualquier cuenta de alumno muestra en tiempo real las calificaciones almacenadas en la colección notas_estudiantes, mientras que las cuentas con correo profesor@... habilitan alta, edición y eliminación protegidas por Reglas de Seguridad de Firestore.',
     features: [
-      'Alta, baja y modificación de notas (CRUD)',
-      'Interfaz limpia y directa sin recargas',
-      'Persistencia local de estado en el cliente',
-      'Código claro y mantenible en Vanilla JS'
+      'Registro e inicio de sesión con Firebase Authentication (Correo/Contraseña)',
+      'Sincronización en tiempo real con Cloud Firestore (colección notas_estudiantes)',
+      'Control de permisos por rol: Estudiantes (solo lectura) y Profesor (edición completa)',
+      'Reglas de seguridad publicadas en Firestore validando correos profesor@...'
     ],
     architecture: [
-      'HTML5 + style.css + app.js',
-      'Manipulación directa del DOM',
-      'Arquitectura minimalista de 3 archivos',
-      'Carga instantánea'
+      'Firebase SDK v10 modular (Auth + Cloud Firestore)',
+      'HTML5 + style.css + app.js desplegado en Render Static Site',
+      'Reglas de seguridad server-side en Firestore Rules',
+      'Actualización reactiva instantánea vía onSnapshot'
     ],
-    tags: ['JavaScript', 'HTML5', 'CSS3', 'CRUD'],
+    tags: ['Firebase', 'Firestore', 'Firebase Auth', 'JavaScript', 'Render', 'CRUD'],
     repo: `${ET5_REPO}/mis-notas-bd`,
     repoLabel: 'proyectos-escuela-et5/mis-notas-bd'
   },
@@ -1316,14 +1316,16 @@ function renderProjects() {
   renderProjectDetail(current);
 }
 
-const ET5_LIVE = 'https://monteroniian.github.io/proyectos-escuela-et5';
+const ET5_LIVE = 'https://proyectos-escuela-et5.onrender.com';
 
 const LIVE_URLS = {
+  'cursosmi': 'https://cursosmi-vlj9.onrender.com/',
+  'mapas-qr': 'https://cursosmi-vlj9.onrender.com/',
   'portfolio-imos': 'https://ian-monteroni-portfolio.onrender.com',
   'figma-turismo': 'https://www.figma.com/make/c8H3DVMeDtP9DfVZ3THq1g/Empresa-de-paquetes-turisticos?fullscreen=1&t=PfrisSky049ngLH6-1&code-node-id=0-9',
-  'gta3d': 'https://monteroniian.github.io/gta-san-andreas-3d/',
-  'plan-negocios': 'https://monteroniian.github.io/Plan-de-negocios/Plan%20de%20negocios/',
-  'pyme': 'https://monteroniian.github.io/Automatizaci-n-PyME-Sustentable/Trabajo%20final%20(Mariano%20Morioni)/',
+  'gta3d': 'https://gta-san-andreas-3d.onrender.com/',
+  'plan-negocios': 'https://plan-de-negocios.onrender.com',
+  'pyme': 'https://automatizaci-n-pyme-sustentable.onrender.com/Trabajo%20final%20(Mariano%20Morioni)/',
   'el-tito': `${ET5_LIVE}/impresoras-3d-el-tito/Trabajo%20final%20(Mariano%20Morioni)/`,
   'comercial-fym': `${ET5_LIVE}/comercial-fym-2026/`,
   'planet-gym': `${ET5_LIVE}/planet-gym-demo-2026/`,
@@ -1344,8 +1346,169 @@ const LIVE_URLS = {
   'impresion-3d-cat': `${ET5_LIVE}/impresion-3d-catalogo/`
 };
 
+const EXTRA_INFO = {
+  'jarvis': {
+    env: 'Ejecución local · Windows + Python',
+    context: 'Proyecto Anual Práctico · IA & Voz',
+    guide: 'Requiere micrófono, modelos locales Piper/RVC ONNX y clave Gemini API; incluye scripts .bat/.vbs para iniciar el asistente y su HUD web.'
+  },
+  'cursosmi': {
+    env: 'Servidor Render (Node.js + SQLite)',
+    context: 'Plataforma Full-Stack en Producción',
+    guide: 'Cuenta demo de administrador con todos los cursos desbloqueados: usuario ADMIN y contraseña 123456789123. Incluye los 10 videos del curso de Barbería desde Google Drive.'
+  },
+  'flow': {
+    env: 'Ejecución local · Python + Ollama + ChromaDB',
+    context: 'Proyecto Anual · IA & RAG',
+    guide: 'Corre 100% en local para privacidad clínica usando Ollama (Phi-3 + embeddings) y Kokoro TTS servido por FastAPI.'
+  },
+  'gta3d': {
+    env: 'Render Static Site (WebGL 3D)',
+    context: 'Desarrollo de Videojuegos · Three.js',
+    guide: 'Se abre directamente en el navegador sin instalación; usa teclado/mouse para explorar el mapa 3D con estética PS2.'
+  },
+  'portfolio-imos': {
+    env: 'Render Static Site (Este sitio)',
+    context: 'EEST N°5 · 03 Portfolio Personal',
+    guide: 'Centraliza todos los proyectos en producción sobre Render con ventanas arrastrables, filtros por evaluación y terminal interactiva.'
+  },
+  'mapas-qr': {
+    env: 'Integrado en Render (CursosMi)',
+    context: 'EEST N°5 · 09 Mapas / QR',
+    guide: 'Módulo de generación dinámica de QR usado en pagos por alias y diplomas digitales verificables dentro de CursosMi.'
+  },
+  'figma-turismo': {
+    env: 'Figma Make (Prototipo interactivo en vivo)',
+    context: 'EEST N°5 · 11 Olimpiadas UI/UX',
+    guide: 'Prototipo navegable en pantalla completa para explorar paquetes turísticos, itinerarios y reservas.'
+  },
+  'comercial-fym': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 10 Prácticas Web',
+    guide: 'Spot comercial animado en navegador para la campaña de F&M ElectroHogar (Samsung SpaceMax 716 L).'
+  },
+  'planet-gym': {
+    env: 'Render Static Site',
+    context: '01 Locales c/u · Landing Fitness',
+    guide: 'Demo comercial lista para mostrar planes, actividades y captación de socios en dispositivos móviles y escritorio.'
+  },
+  'legajos': {
+    env: 'Servidor local Node.js · Intranet EEST N°5',
+    context: 'EEST N°5 · 04 Sistema Escuela',
+    guide: 'Diseñado para operar en la red interna de Secretaría con INICIAR.bat, base local y manual de usuario (.docx).'
+  },
+  'coronel': {
+    env: 'Servidor local PHP + MySQL (XAMPP)',
+    context: 'EEST N°5 · 04 Sistema Escuela',
+    guide: 'Sistema académico con roles de Administrador, Profesor y Alumno para carga y consulta de calificaciones en MySQL.'
+  },
+  'pyme': {
+    env: 'Render Static Site + Simulación Wokwi',
+    context: 'EEST N°5 · 12 Proy. Anual Práctico',
+    guide: 'Portal web de presentación desplegado en Render acompañado por firmware Arduino/MQTT y diagramas de red.'
+  },
+  'viajes': {
+    env: 'Aplicación de escritorio · Python Tkinter',
+    context: 'EEST N°5 · 11 Olimpiadas Python',
+    guide: 'Se ejecuta localmente con Python 3; permite buscar vuelos, elegir asientos visualmente y confirmar reservas.'
+  },
+  'plan-negocios': {
+    env: 'Render Static Site (plan-de-negocios)',
+    context: 'EEST N°5 · 01 Locales c/u',
+    guide: 'Sitio institucional y tienda online de F&M ElectroHogar junto a FODA, Canvas, Buyer Persona y cronograma Gantt.'
+  },
+  'club-natacion': {
+    env: 'Render Static Site (Frontend)',
+    context: 'EEST N°5 · 10 Prácticas Web',
+    guide: 'Incluye portada, sección de entrenamientos y tabla de rankings deportivos con componentes HTML reutilizables.'
+  },
+  'cronometraje-esp32': {
+    env: 'Render Static Site + Hardware ESP32',
+    context: 'EEST N°5 · 11 Olimpiadas IoT',
+    guide: 'Presentación técnica interactiva desplegada en Render que detalla sensores, arquitectura y precisión del sistema ESP32.'
+  },
+  'el-tito': {
+    env: 'Render Static Site + Wokwi / PHP',
+    context: 'EEST N°5 · 12 Proy. Anual Práctico',
+    guide: 'Sitio de automatización industrial para taller de impresión 3D publicado en Render junto a su simulación Arduino.'
+  },
+  'juego-filosofia': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 07 Charla Chicos / Muestra',
+    guide: 'Juego interactivo listo para jugar en el navegador y debatir cómo distinguir contenido humano de contenido generado por IA.'
+  },
+  'dilema-redes': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 07 Charla Chicos',
+    guide: 'Experiencia web tipo red social con barra de progreso y páginas temáticas sobre el impacto de los algoritmos.'
+  },
+  'marketing-js': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 10 Prácticas Marketing',
+    guide: 'Caso práctico interactivo comparando estrategias digitales de Juan vs Sofía junto a la resolución documentada.'
+  },
+  'mis-notas': {
+    env: 'Render Static Site + Firebase Firestore',
+    context: 'EEST N°5 · 02 Firebase (Notas)',
+    guide: 'Registrate con cualquier correo para ver las notas de la base; usá un correo profesor@... (ej. profesor@escuela.com) para agregar, editar o eliminar.'
+  },
+  'semaforo-arduino': {
+    env: 'Firmware C++ (.ino) · Arduino / Wokwi',
+    context: 'EEST N°5 · Electrónica y Sistemas',
+    guide: 'Código listo para cargar en placa Arduino UNO o probar en simulador Wokwi con secuencia completa de luces.'
+  },
+  'monteroni-3d': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 01 Locales c/u',
+    guide: 'Landing de emprendimiento propio de impresión 3D y juguetes personalizados publicada en vivo en Render.'
+  },
+  'delta-gym': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 01 Locales c/u',
+    guide: 'Sitio completo de gimnasio con galería fotográfica real, horarios, planes y navegación interactiva.'
+  },
+  'fragancias-nvg': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 01 Locales c/u',
+    guide: 'Catálogo e-commerce de perfumería con más de 80 imágenes optimizadas en WebP cargando desde Render.'
+  },
+  'no-limits-park': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · Landing Streaming',
+    guide: 'Página promocional con estética gaming/neón presentando cabinas, equipamiento y reservas.'
+  },
+  'cookie-shop': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · Práctica JavaScript',
+    guide: 'Tienda interactiva para practicar lectura, escritura y persistencia de cookies en el navegador.'
+  },
+  'youtube-hits': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · App JS con Dataset',
+    guide: 'Generador aleatorio sobre un catálogo propio de 200 canciones famosas con enlace directo a YouTube.'
+  },
+  'sucesor-waystar': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · Maquetación Editorial',
+    guide: 'Portada periodística web estilo especial dominical con diseño en columnas y tipografía editorial.'
+  },
+  'ciberseguridad': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · 07 Charla Chicos',
+    guide: 'Guía visual interactiva sobre riesgos en redes WiFi públicas, ataques comunes y medidas de protección.'
+  },
+  'impresion-3d-cat': {
+    env: 'Render Static Site',
+    context: 'EEST N°5 · Catálogo JSON',
+    guide: 'Galería dinámica de piezas impresas en 3D generada desde datos JSON en JavaScript puro.'
+  }
+};
+
 function renderProjectDetail(p) {
   const liveUrl = p.liveUrl || LIVE_URLS[p.id];
+  const extra = EXTRA_INFO[p.id];
+  const isRender = liveUrl && liveUrl.includes('onrender.com');
+  const liveLabel = isRender ? 'Abrir en Render (En vivo)' : 'Ver proyecto funcionando';
   projDetailEl.innerHTML = `
     <div class="pd-banner" style="--b1:${p.b1};--b2:${p.b2}">
       <div class="pd-banner-top">
@@ -1357,6 +1520,16 @@ function renderProjectDetail(p) {
     </div>
 
     <p class="pd-desc">${p.description}</p>
+
+    ${extra ? `
+    <div class="pd-extra-card">
+      <div class="pd-extra-meta">
+        <span><i class="fa-solid fa-server"></i> <strong>Entorno:</strong> ${extra.env}</span>
+        <span><i class="fa-solid fa-bookmark"></i> <strong>Contexto:</strong> ${extra.context}</span>
+      </div>
+      <p class="pd-extra-guide"><i class="fa-solid fa-circle-info"></i> ${extra.guide}</p>
+    </div>
+    ` : ''}
 
     <div class="pd-grid">
       <div class="pd-card">
@@ -1373,7 +1546,7 @@ function renderProjectDetail(p) {
 
     <div class="pd-actions">
       <div class="pd-action-btns">
-        ${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener" class="btn-live"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver proyecto funcionando</a>` : ''}
+        ${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener" class="btn-live"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${liveLabel}</a>` : `<span class="btn-local-badge"><i class="fa-solid fa-laptop-code"></i> Ejecución local / hardware</span>`}
         ${(!liveUrl || liveUrl !== p.repo) ? `<a href="${p.repo}" target="_blank" rel="noopener" class="btn-primary"><i class="${p.btnIcon || 'fa-brands fa-github'}"></i> ${p.btnLabel || 'Ver código en GitHub'}</a>` : ''}
       </div>
       <span class="btn-ghost">${p.repoLabel}</span>
