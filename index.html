@@ -27,7 +27,7 @@
     </div>
     <div class="tb-right">
       <div class="sys-pill status-pill"><span class="pulse-dot"></span> Disponible</div>
-      <div class="sys-pill mono hide-sm"><i class="fa-solid fa-microchip"></i> 31 Proyectos</div>
+      <div class="sys-pill mono hide-sm"><i class="fa-solid fa-graduation-cap"></i> 26 Proyectos ET5</div>
       <div class="sys-pill mono hide-sm"><i class="fa-brands fa-github"></i> @monteroniian</div>
       <div class="tb-clock mono" id="topClock">00:00</div>
     </div>
@@ -99,7 +99,7 @@
       <h1>Ian <span class="gradient-text">Monteroni</span></h1>
       <p class="typed-line mono">&gt; <span id="typed"></span><span class="cursor-blink">_</span></p>
       <div class="dh-metrics">
-        <div><strong>31</strong><span>Proyectos</span></div>
+        <div><strong>26</strong><span>Proyectos ET5</span></div>
         <div><strong>14+</strong><span>Tecnologías</span></div>
         <div><strong>ET N°5</strong><span>Programación</span></div>
       </div>
@@ -116,20 +116,30 @@
           <button class="win-btn minimize" data-win="proyectos" title="Minimizar"><i class="fa-solid fa-minus"></i></button>
           <button class="win-btn maximize" data-win="proyectos" title="Maximizar"><i class="fa-solid fa-expand"></i></button>
         </div>
-        <span class="win-title"><i class="fa-solid fa-folder-open"></i> Proyectos · /workspace/featured</span>
-        <div class="win-meta mono" id="projCountBadge">31 items</div>
+        <span class="win-title"><i class="fa-solid fa-folder-open"></i> Proyectos Escolares · EEST N°5</span>
+        <div class="win-meta mono" id="projCountBadge">26 items</div>
       </div>
 
       <div class="win-body proj-layout">
+        <!-- Guía rápida para usar el portfolio -->
+        <div class="quick-guide-bar" id="quickGuideBar">
+          <div class="qg-text">
+            <strong><i class="fa-solid fa-compass"></i> Guía rápida:</strong>
+            <span><strong>1)</strong> Elegí un proyecto en la lista izquierda.</span>
+            <span><strong>2)</strong> Leé su guía paso a paso a la derecha.</span>
+            <span><strong>3)</strong> Tocá el botón verde <strong>Abrir en Render</strong> para probarlo en vivo.</span>
+          </div>
+          <button class="qg-close" id="closeQuickGuide" title="Ocultar guía"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
         <!-- Filtros compactos + buscador -->
         <div class="proj-toolbar">
           <div class="filter-pills" id="projFilters">
             <button class="f-pill active" data-filter="eval26"><i class="fa-solid fa-clipboard-check"></i> Eval. 26/11</button>
-            <button class="f-pill" data-filter="all">Todos (31)</button>
+            <button class="f-pill" data-filter="all">Todos (26)</button>
             <button class="f-pill" data-filter="2026"><i class="fa-solid fa-bolt"></i> 2026</button>
-            <button class="f-pill" data-filter="school"><i class="fa-solid fa-graduation-cap"></i> ET5</button>
-            <button class="f-pill" data-filter="ai">IA</button>
             <button class="f-pill" data-filter="web">Web</button>
+            <button class="f-pill" data-filter="ai">IA</button>
             <button class="f-pill" data-filter="iot">IoT/3D</button>
           </div>
           <div class="proj-search-wrap">
@@ -180,17 +190,17 @@
         <div class="mini-timeline">
           <div class="tl-item">
             <span class="tl-dot"></span>
-            <div><strong>2026 · IA, Voz &amp; Full-Stack</strong> — J.A.R.V.I.S. (Gemini + Piper/RVC), Flow (RAG + Ollama), CursosMi (Node/Docker/MP) y GTA 3D (Three.js).</div>
+            <div><strong>2026 · Web, Firebase &amp; Olimpiadas</strong> — Portfolio IM OS, Mis Notas (Firebase Firestore), Mapas/QR, prototipo Figma Turismo y sitios comerciales en Render.</div>
           </div>
           <div class="tl-item">
             <span class="tl-dot"></span>
-            <div><strong>2024–2025 · Sistemas &amp; IoT</strong> — Plataforma escolar CORONEL (PHP/MySQL), automatización PyME con Arduino/MQTT y apps Python/Tkinter.</div>
+            <div><strong>2024–2025 · Sistemas &amp; IoT (ET5)</strong> — Legajos Secretaría, sistema escolar CORONEL (PHP/MySQL), automatización PyME con Arduino/MQTT y apps Python/Tkinter.</div>
           </div>
         </div>
 
         <div class="stats-strip">
           <div class="st-box"><strong>3+</strong><span>Años dev</span></div>
-          <div class="st-box"><strong>31</strong><span>Proyectos</span></div>
+          <div class="st-box"><strong>26</strong><span>Proyectos ET5</span></div>
           <div class="st-box"><strong>14+</strong><span>Techs</span></div>
           <div class="st-box"><strong>AR</strong><span>Berazategui</span></div>
         </div>
@@ -287,6 +297,10 @@
         <a href="https://www.linkedin.com/in/ian-monteroni-7520b5384/" target="_blank" class="c-chip linkedin">
           <i class="fa-brands fa-linkedin"></i>
           <div><strong>LinkedIn</strong><span>ian-monteroni</span></div>
+        </a>
+        <a href="mailto:monteroniian3@gmail.com" class="c-chip email">
+          <i class="fa-solid fa-envelope"></i>
+          <div><strong>Email</strong><span>monteroniian3@gmail.com</span></div>
         </a>
         <a href="https://wa.me/541158959978" target="_blank" class="c-chip whatsapp">
           <i class="fa-brands fa-whatsapp"></i>
