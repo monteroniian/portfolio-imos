@@ -42,39 +42,39 @@ const PROJECTS = [
     repoLabel: 'monteroniian/portfolio-imos'
   },
   {
-    id: 'mapas-qr',
-    name: '09 · Mapas / QR · Generador & Integración',
-    short: 'Módulo QR dinámico + integración web',
+    id: 'cursosmi',
+    name: '09 · CursosMi · Plataforma Educativa',
+    short: 'LMS Full-Stack + Videos + Mercado Pago + QR',
     category: 'web',
-    categoryLabel: 'EVAL 26/11 · 09 MAPAS / QR',
+    categoryLabel: 'EVAL 26/11 · 09 CURSOSMI',
     school: true,
     year: 2026,
     evalOrder: 9,
-    evalTag: '09 · Mapas / QR',
+    evalTag: '09 · CursosMi',
     featured: true,
-    status: 'Eval 26/11 · 2026',
-    icon: 'fa-solid fa-qrcode',
-    color: '#22d3ee',
-    b1: '#082c38',
-    b2: '#15183b',
-    tagline: 'Generación dinámica de códigos QR y visualización interactiva integrada en proyectos web escolares.',
+    status: 'En vivo · Render',
+    icon: 'fa-solid fa-graduation-cap',
+    color: '#22c55e',
+    b1: '#082c26',
+    b2: '#112142',
+    tagline: 'Plataforma integral de cursos online en Render con 10 módulos en video, Mercado Pago Checkout Pro y certificados QR.',
     description:
-      'Implementación de utilidades de generación de códigos QR (qrGenerator.js en CursosMi) y recursos de ubicación/acceso rápido aplicados a plataformas web y presentaciones de 2026.',
+      'Aplicación web Full-Stack construida con Vanilla JS ES Modules en frontend y Node.js + Express + SQLite3 en backend, desplegada en vivo en Render. Incluye aula virtual con 10 clases en video reproducidas desde Google Drive, exámenes evaluativos, carpeta de campo, pagos automáticos con Mercado Pago, diplomas digitales verificables con código QR y acceso total para cuentas de administrador.',
     features: [
-      'Generación dinámica de códigos QR desde JavaScript modular',
-      'Integración directa en flujos de pago y acceso a cursos',
-      'Overlays y recursos QR listos para escaneo en vivo',
-      'Compatible con dispositivos móviles y escritorio'
+      'Aula virtual completa con 10 módulos en video desde Google Drive, PDFs y quizzes',
+      'Pagos automáticos con Mercado Pago Checkout Pro + Webhook IPN y alias manual',
+      'Certificados digitales oficiales con código QR único verificable',
+      'Roles diferenciados: cuenta ADMIN con todos los cursos desbloqueados sin pagar'
     ],
     architecture: [
-      'Módulo ES6 dedicado (assets/js/utils/qrGenerator.js)',
-      'Integrado dentro de CursosMi (Node.js + Express)',
-      'Renderizado cliente ligero y rápido',
-      'Código abierto en GitHub'
+      'Backend REST en Node.js + Express + SQLite3 desplegado en Render',
+      'Frontend SPA modular ES6 (assets/js/views/* y utils/qrGenerator.js)',
+      'Seguridad de producción con Helmet, Rate Limit y bcryptjs',
+      'Contenerización lista con Dockerfile, docker-compose y render.yaml'
     ],
-    tags: ['JavaScript', 'QR Code', 'Mapas', 'ES Modules', '2026'],
-    repo: 'https://github.com/monteroniian/cursosmi-plataforma/blob/main/assets/js/utils/qrGenerator.js',
-    repoLabel: 'cursosmi-plataforma/qrGenerator.js'
+    tags: ['Node.js', 'Express', 'SQLite3', 'Mercado Pago', 'QR Code', 'Render', '2026'],
+    repo: 'https://github.com/monteroniian/cursosmi-plataforma',
+    repoLabel: 'monteroniian/cursosmi-plataforma'
   },
   {
     id: 'figma-turismo',
@@ -1044,14 +1044,114 @@ function applyCascadeLayout() {
   focusWindow('proyectos');
 }
 
+function closeAllWindows() {
+  windows.forEach(w => {
+    w.classList.add('hidden');
+    w.classList.remove('active-win', 'maximized');
+  });
+  activeAppName.textContent = 'Inicio';
+  syncDock();
+}
+
+document.getElementById('btnCloseAll')?.addEventListener('click', closeAllWindows);
 document.getElementById('btnTile').addEventListener('click', applyTileLayout);
 document.getElementById('btnCascade').addEventListener('click', applyCascadeLayout);
 document.getElementById('btnShowAll').addEventListener('click', () => {
   ['proyectos', 'sobre-mi', 'skills', 'contacto', 'terminal'].forEach(focusWindow);
 });
 document.getElementById('smReset').addEventListener('click', () => {
-  applyTileLayout();
+  closeAllWindows();
   startMenu.classList.add('hidden');
+});
+
+/* =========================================================
+   INTERACTIVE HOME TOUR (STEP-BY-STEP ON START SCREEN)
+   ========================================================= */
+const HOME_TOUR_STEPS = [
+  {
+    title: '1. ¿Quién es Ian Monteroni?',
+    desc: 'Soy estudiante de la Tecnicatura en Programación en la Escuela Técnica N°5 de Berazategui. Este portfolio funciona como un sistema operativo interactivo donde cada ventana muestra mi perfil, habilidades y los 26 trabajos escolares.',
+    actionLabel: 'Abrir "Sobre mí"',
+    actionIcon: 'fa-solid fa-user',
+    onAction: () => focusWindow('sobre-mi')
+  },
+  {
+    title: '2. Cómo moverte por este escritorio',
+    desc: 'Al entrar todas las ventanas están cerradas para que no te marees. Podés abrir cualquier sección con los botones de abajo, los íconos de la izquierda o la barra inferior. Las ventanas se arrastran, se maximizan y se cierran con la ×.',
+    actionLabel: 'Ver mis Skills',
+    actionIcon: 'fa-solid fa-code',
+    onAction: () => focusWindow('skills')
+  },
+  {
+    title: '3. Explorá los 26 proyectos de la escuela',
+    desc: 'Dentro de "Proyectos" vas a encontrar filtros (Eval. 26/11, 2026, Web, IA, IoT/3D) y un buscador. Cada proyecto tiene su explicación detallada, una guía paso a paso de cómo usarlo y el botón verde para abrirlo funcionando en Render.',
+    actionLabel: 'Abrir Proyectos (26)',
+    actionIcon: 'fa-solid fa-folder-open',
+    onAction: () => focusWindow('proyectos')
+  },
+  {
+    title: '4. Probá CursosMi y Mis Notas en vivo',
+    desc: 'Destacados en vivo: en CursosMi podés iniciar sesión como ADMIN (clave 123456789123) y ver los 10 videos del curso sin pagar. En Mis Notas (Firebase), cualquier alumno ve las notas y un correo profesor@... puede editarlas.',
+    actionLabel: 'Ver CursosMi en Proyectos',
+    actionIcon: 'fa-solid fa-graduation-cap',
+    onAction: () => {
+      selectedProjectId = 'cursosmi';
+      renderProjects();
+      focusWindow('proyectos');
+    }
+  },
+  {
+    title: '5. Terminal interactiva y Contacto directo',
+    desc: 'Si te gusta probar comandos, abrí la Terminal y escribí "help", "projects" o "skills". También podés escribirme por GitHub, LinkedIn, Email, WhatsApp o copiar mi Discord desde Contacto.',
+    actionLabel: 'Abrir Terminal',
+    actionIcon: 'fa-solid fa-terminal',
+    onAction: () => focusWindow('terminal')
+  }
+];
+
+let currentTourStep = 0;
+
+function renderTourStep(idx) {
+  currentTourStep = Math.max(0, Math.min(idx, HOME_TOUR_STEPS.length - 1));
+  const step = HOME_TOUR_STEPS[currentTourStep];
+  const badge = document.getElementById('tourStepBadge');
+  const bar = document.getElementById('tourProgressBar');
+  const title = document.getElementById('tourTitle');
+  const desc = document.getElementById('tourDesc');
+  const actionBtn = document.getElementById('tourAction');
+  const prevBtn = document.getElementById('tourPrev');
+  const nextBtn = document.getElementById('tourNext');
+  const dotsWrap = document.getElementById('tourDots');
+
+  if (!badge) return;
+  badge.textContent = `PASO ${currentTourStep + 1} DE ${HOME_TOUR_STEPS.length}`;
+  bar.style.width = `${((currentTourStep + 1) / HOME_TOUR_STEPS.length) * 100}%`;
+  title.textContent = step.title;
+  desc.textContent = step.desc;
+  actionBtn.innerHTML = `<i class="${step.actionIcon}"></i> ${step.actionLabel}`;
+  actionBtn.onclick = step.onAction;
+
+  prevBtn.disabled = currentTourStep === 0;
+  nextBtn.innerHTML = currentTourStep === HOME_TOUR_STEPS.length - 1
+    ? 'Volver al inicio <i class="fa-solid fa-rotate-left"></i>'
+    : 'Siguiente <i class="fa-solid fa-arrow-right"></i>';
+
+  dotsWrap.innerHTML = HOME_TOUR_STEPS.map((_, i) =>
+    `<button class="tour-dot ${i === currentTourStep ? 'active' : ''}" data-step="${i}" title="Ir al paso ${i + 1}"></button>`
+  ).join('');
+  dotsWrap.querySelectorAll('.tour-dot').forEach(dot => {
+    dot.addEventListener('click', () => renderTourStep(Number(dot.dataset.step)));
+  });
+}
+
+document.getElementById('tourPrev')?.addEventListener('click', () => renderTourStep(currentTourStep - 1));
+document.getElementById('tourNext')?.addEventListener('click', () => {
+  if (currentTourStep === HOME_TOUR_STEPS.length - 1) renderTourStep(0);
+  else renderTourStep(currentTourStep + 1);
+});
+
+document.querySelectorAll('[data-open-win]').forEach(btn => {
+  btn.addEventListener('click', () => focusWindow(btn.dataset.openWin));
 });
 
 /* =========================================================
@@ -1074,7 +1174,7 @@ const EVAL26_MAP = {
   'ciberseguridad': { order: 7, tag: '07 · Charla Chicos' },
   'juego-filosofia': { order: 7.1, tag: '07 · Charla Chicos' },
   'dilema-redes': { order: 7.2, tag: '07 · Charla Chicos' },
-  'mapas-qr': { order: 9, tag: '09 · Mapas / QR' },
+  'cursosmi': { order: 9, tag: '09 · CursosMi' },
   'club-natacion': { order: 10, tag: '10 · Prácticas' },
   'marketing-js': { order: 10.1, tag: '10 · Prácticas' },
   'comercial-fym': { order: 10.2, tag: '10 · Prácticas' },
@@ -1153,7 +1253,7 @@ function renderProjects() {
 const ET5_LIVE = 'https://proyectos-escuela-et5.onrender.com';
 
 const LIVE_URLS = {
-  'mapas-qr': 'https://cursosmi-vlj9.onrender.com/',
+  'cursosmi': 'https://cursosmi-vlj9.onrender.com/',
   'portfolio-imos': 'https://ian-monteroni-portfolio.onrender.com',
   'figma-turismo': 'https://www.figma.com/make/c8H3DVMeDtP9DfVZ3THq1g/Empresa-de-paquetes-turisticos?fullscreen=1&t=PfrisSky049ngLH6-1&code-node-id=0-9',
   'plan-negocios': 'https://plan-de-negocios.onrender.com',
@@ -1188,14 +1288,15 @@ const EXTRA_INFO = {
       'Tocá el botón verde "Abrir en Render (En vivo)" para abrir la página funcionando en una pestaña nueva.'
     ]
   },
-  'mapas-qr': {
-    env: 'Integrado en Render',
-    context: 'EEST N°5 · 09 Mapas / QR',
-    guide: 'Módulo de generación dinámica de códigos QR para pagos y validación de certificados.',
+  'cursosmi': {
+    env: 'Servidor Render (Node.js + SQLite + Google Drive)',
+    context: 'EEST N°5 · 09 CursosMi',
+    guide: 'Plataforma de cursos completa en producción. Podés entrar como ADMIN para probar todos los cursos y videos sin pagar.',
     steps: [
-      'Tocá el botón verde "Abrir en Render (En vivo)" para ver el generador QR integrado.',
-      'Entrá a cualquier curso o sección de pago/certificado para ver el QR generado al instante.',
-      'Si querés ver el código fuente del módulo, tocá el botón azul "Ver código en GitHub".'
+      'Tocá el botón verde "Abrir en Render (En vivo)" (si estuvo inactivo unos minutos, esperá 30 segundos a que despierte).',
+      'Hacé clic en "Iniciar Sesión / Registrarse" arriba a la derecha.',
+      'Ingresá con el usuario ADMIN y contraseña 123456789123 para tener acceso total sin cargo.',
+      'Entrá a "Mis Cursos" o abrí el Curso de Barbería y tocá "Ingresar al Aula Virtual" para ver los 10 videos, quizzes y certificados QR.'
     ]
   },
   'figma-turismo': {
@@ -1637,7 +1738,6 @@ typeTick();
   resize();
   window.addEventListener('resize', () => {
     resize();
-    applyTileLayout();
   });
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1662,6 +1762,7 @@ typeTick();
   draw();
 })();
 
-// Boot
+// Boot: iniciar con todas las ventanas cerradas y la pantalla de Inicio interactiva
 renderProjects();
-applyTileLayout();
+closeAllWindows();
+renderTourStep(0);

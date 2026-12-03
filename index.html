@@ -18,8 +18,9 @@
         <span>IM OS <small>v2.6</small></span>
       </button>
       <span class="tb-sep"></span>
-      <span class="tb-active-app" id="activeAppName">Proyectos</span>
+      <span class="tb-active-app" id="activeAppName">Inicio</span>
       <div class="tb-quick-actions">
+        <button class="tb-mini-btn" id="btnCloseAll" title="Volver al Inicio (cerrar ventanas)"><i class="fa-solid fa-house"></i> Inicio</button>
         <button class="tb-mini-btn" id="btnTile" title="Organizar en mosaico"><i class="fa-solid fa-table-cells-large"></i> Mosaico</button>
         <button class="tb-mini-btn" id="btnCascade" title="Organizar en cascada"><i class="fa-solid fa-layer-group"></i> Cascada</button>
         <button class="tb-mini-btn" id="btnShowAll" title="Abrir todas las ventanas"><i class="fa-solid fa-window-restore"></i> Todo</button>
@@ -90,26 +91,63 @@
       </a>
     </aside>
 
-    <!-- WIDGET COMPACTO DE ESCRITORIO (FONDO) -->
-    <section class="desktop-hero-widget">
+    <!-- PANTALLA DE INICIO INTERACTIVA (VISIBLE CON TODAS LAS VENTANAS CERRADAS) -->
+    <section class="desktop-hero-widget" id="homeHub">
       <div class="dh-top">
-        <span class="dh-tag mono">~/ian-monteroni</span>
-        <span class="dh-loc"><i class="fa-solid fa-location-dot"></i> Berazategui, AR</span>
+        <span class="dh-tag mono">~/ian-monteroni · EEST N°5</span>
+        <span class="dh-loc"><i class="fa-solid fa-location-dot"></i> Berazategui, Buenos Aires</span>
       </div>
-      <h1>Ian <span class="gradient-text">Monteroni</span></h1>
-      <p class="typed-line mono">&gt; <span id="typed"></span><span class="cursor-blink">_</span></p>
+
+      <div class="dh-header-row">
+        <div class="dh-avatar">IM</div>
+        <div>
+          <h1>Ian <span class="gradient-text">Monteroni</span></h1>
+          <p class="typed-line mono">&gt; <span id="typed"></span><span class="cursor-blink">_</span></p>
+        </div>
+      </div>
+
+      <p class="dh-bio">
+        ¡Bienvenido a mi portfolio interactivo! Soy estudiante de la <strong>Tecnicatura en Programación en la Escuela Técnica N°5 de Berazategui</strong>. Desarrollo aplicaciones web Full-Stack, plataformas con <strong>Node.js, Firebase, PHP/MySQL</strong> y proyectos de <strong>IoT con Arduino y ESP32</strong>. Todas las ventanas arrancan cerradas para que recorras todo a tu ritmo.
+      </p>
+
       <div class="dh-metrics">
         <div><strong>26</strong><span>Proyectos ET5</span></div>
+        <div><strong>22</strong><span>En Vivo (Render)</span></div>
         <div><strong>14+</strong><span>Tecnologías</span></div>
-        <div><strong>ET N°5</strong><span>Programación</span></div>
       </div>
-      <p class="dh-hint">Clic o doble clic en iconos · Arrastrá las ventanas libremente</p>
+
+      <!-- RECORRIDO GUIADO INTERACTIVO PASO A PASO -->
+      <div class="tour-box" id="homeTourBox">
+        <div class="tour-head">
+          <span class="tour-badge mono" id="tourStepBadge">PASO 1 DE 5</span>
+          <div class="tour-dots" id="tourDots"></div>
+        </div>
+        <div class="tour-progress"><div class="tour-progress-bar" id="tourProgressBar" style="width:20%"></div></div>
+        <h3 class="tour-title" id="tourTitle"></h3>
+        <p class="tour-desc" id="tourDesc"></p>
+        <div class="tour-controls">
+          <button class="tour-btn secondary" id="tourPrev"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+          <button class="tour-btn action" id="tourAction"></button>
+          <button class="tour-btn primary" id="tourNext">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- ACCESOS RÁPIDOS INTERACTIVOS -->
+      <div class="dh-quick-grid">
+        <button class="dh-qbtn" data-open-win="proyectos"><i class="fa-solid fa-folder-open"></i><span>Proyectos (26)</span></button>
+        <button class="dh-qbtn" data-open-win="sobre-mi"><i class="fa-solid fa-user"></i><span>Sobre mí</span></button>
+        <button class="dh-qbtn" data-open-win="skills"><i class="fa-solid fa-code"></i><span>Skills</span></button>
+        <button class="dh-qbtn" data-open-win="terminal"><i class="fa-solid fa-terminal"></i><span>Terminal</span></button>
+        <button class="dh-qbtn" data-open-win="contacto"><i class="fa-solid fa-envelope"></i><span>Contacto</span></button>
+      </div>
+
+      <p class="dh-hint"><i class="fa-solid fa-circle-info"></i> Podés abrir cualquier sección desde acá, los íconos de la izquierda o la barra inferior. Cerrá ventanas con <strong>×</strong> o tocá <strong>Inicio</strong> arriba.</p>
     </section>
 
     <!-- ===================================================== -->
     <!-- VENTANA 1: PROYECTOS (EXPLORADOR COMPACTO CON DETALLE) -->
     <!-- ===================================================== -->
-    <section class="window active-win" id="win-proyectos" style="top:14px;left:98px;width:780px;height:495px;">
+    <section class="window hidden" id="win-proyectos" style="top:14px;left:98px;width:780px;height:495px;">
       <div class="win-bar">
         <div class="win-controls">
           <button class="win-btn close" data-win="proyectos" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -159,7 +197,7 @@
     <!-- ===================================================== -->
     <!-- VENTANA 2: SOBRE MÍ (COMPACTA Y DETALLADA)            -->
     <!-- ===================================================== -->
-    <section class="window" id="win-sobre-mi" style="top:14px;left:892px;width:430px;height:310px;">
+    <section class="window hidden" id="win-sobre-mi" style="top:14px;left:892px;width:430px;height:310px;">
       <div class="win-bar">
         <div class="win-controls">
           <button class="win-btn close" data-win="sobre-mi" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -190,7 +228,7 @@
         <div class="mini-timeline">
           <div class="tl-item">
             <span class="tl-dot"></span>
-            <div><strong>2026 · Web, Firebase &amp; Olimpiadas</strong> — Portfolio IM OS, Mis Notas (Firebase Firestore), Mapas/QR, prototipo Figma Turismo y sitios comerciales en Render.</div>
+            <div><strong>2026 · Web, Firebase &amp; Olimpiadas</strong> — Portfolio IM OS, CursosMi (Node/Mercado Pago/Render), Mis Notas (Firebase Firestore), prototipo Figma Turismo y sitios comerciales en Render.</div>
           </div>
           <div class="tl-item">
             <span class="tl-dot"></span>
@@ -210,7 +248,7 @@
     <!-- ===================================================== -->
     <!-- VENTANA 3: SKILLS (MATRIZ COMPACTA POR CATEGORÍA)     -->
     <!-- ===================================================== -->
-    <section class="window" id="win-skills" style="top:336px;left:892px;width:430px;height:285px;">
+    <section class="window hidden" id="win-skills" style="top:336px;left:892px;width:430px;height:285px;">
       <div class="win-bar">
         <div class="win-controls">
           <button class="win-btn close" data-win="skills" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -279,7 +317,7 @@
     <!-- ===================================================== -->
     <!-- VENTANA 5: CONTACTO COMPACTO                          -->
     <!-- ===================================================== -->
-    <section class="window" id="win-contacto" style="top:520px;left:98px;width:780px;height:102px;">
+    <section class="window hidden" id="win-contacto" style="top:520px;left:98px;width:780px;height:102px;">
       <div class="win-bar">
         <div class="win-controls">
           <button class="win-btn close" data-win="contacto" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -318,11 +356,11 @@
   <!-- DOCK / BARRA DE TAREAS INFERIOR -->
   <footer id="taskbar">
     <div class="dock-apps" id="taskbarApps">
-      <button class="tb-app active" data-win="proyectos"><i class="fa-solid fa-folder-open"></i><span>Proyectos</span></button>
-      <button class="tb-app active" data-win="sobre-mi"><i class="fa-solid fa-user"></i><span>Sobre mí</span></button>
-      <button class="tb-app active" data-win="skills"><i class="fa-solid fa-code"></i><span>Skills</span></button>
+      <button class="tb-app" data-win="proyectos"><i class="fa-solid fa-folder-open"></i><span>Proyectos</span></button>
+      <button class="tb-app" data-win="sobre-mi"><i class="fa-solid fa-user"></i><span>Sobre mí</span></button>
+      <button class="tb-app" data-win="skills"><i class="fa-solid fa-code"></i><span>Skills</span></button>
       <button class="tb-app" data-win="terminal"><i class="fa-solid fa-terminal"></i><span>Terminal</span></button>
-      <button class="tb-app active" data-win="contacto"><i class="fa-solid fa-envelope"></i><span>Contacto</span></button>
+      <button class="tb-app" data-win="contacto"><i class="fa-solid fa-envelope"></i><span>Contacto</span></button>
     </div>
   </footer>
 
