@@ -585,6 +585,61 @@ html, body {
   width: calc(100% - 98px) !important;
   height: calc(100% - 12px) !important;
 }
+.window.maximized .win-resize { display: none; }
+.win-resize {
+  position: absolute;
+  z-index: 40;
+}
+.win-resize-e {
+  top: 8px;
+  right: 0;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.win-resize-w {
+  top: 8px;
+  left: 0;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.win-resize-s {
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 6px;
+  cursor: ns-resize;
+}
+.win-resize-sw {
+  left: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nesw-resize;
+}
+.win-resize-se {
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+.win-resize-se::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(148, 163, 184, 0.55);
+  border-bottom: 2px solid rgba(148, 163, 184, 0.55);
+  border-radius: 0 0 2px 0;
+  transition: border-color 0.15s;
+}
+.win-resize-se:hover::after {
+  border-color: var(--cyan);
+}
 
 .win-bar {
   height: 30px;

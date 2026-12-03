@@ -942,6 +942,64 @@ windows.forEach(win => {
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
   });
+
+  // Resizing windows by dragging edges or corners (right, bottom, left, bottom-right, bottom-left)
+  const dirs = ['e', 's', 'w', 'se', 'sw'];
+  dirs.forEach(dir => {
+    const handle = document.createElement('div');
+    handle.className = `win-resize win-resize-${dir}`;
+    handle.title = 'Arrastrá para cambiar el tamaño';
+    win.appendChild(handle);
+
+    handle.addEventListener('mousedown', e => {
+      if (win.classList.contains('maximized')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      focusWindow(winId);
+
+      const deskRect = document.getElementById('desktop').getBoundingClientRect();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startRect = win.getBoundingClientRect();
+      const startW = startRect.width;
+      const startH = startRect.height;
+      const startL = startRect.left - deskRect.left;
+      const startT = startRect.top - deskRect.top;
+      const minW = winId === 'proyectos' ? 480 : 300;
+      const minH = winId === 'proyectos' ? 300 : 140;
+
+      function onResize(ev) {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+
+        if (dir.includes('e')) {
+          const maxW = deskRect.width - startL - 6;
+          const nw = Math.max(minW, Math.min(startW + dx, maxW));
+          win.style.width = `${nw}px`;
+        }
+        if (dir.includes('s')) {
+          const maxH = deskRect.height - startT - 6;
+          const nh = Math.max(minH, Math.min(startH + dy, maxH));
+          win.style.height = `${nh}px`;
+        }
+        if (dir.includes('w')) {
+          const maxLeftDelta = startW - minW;
+          const minLeftDelta = -startL + 6;
+          const clampedDx = Math.max(minLeftDelta, Math.min(dx, maxLeftDelta));
+          win.style.left = `${startL + clampedDx}px`;
+          win.style.width = `${startW - clampedDx}px`;
+        }
+      }
+
+      function onUp() {
+        window.removeEventListener('mousemove', onResize);
+        window.removeEventListener('mouseup', onUp);
+      }
+
+      window.addEventListener('mousemove', onResize);
+      window.addEventListener('mouseup', onUp);
+    });
+  });
 });
 
 // Window control buttons
