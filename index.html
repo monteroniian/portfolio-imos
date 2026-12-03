@@ -195,9 +195,9 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- VENTANA 2: SOBRE MÍ (COMPACTA Y DETALLADA)            -->
+    <!-- VENTANA 2: SOBRE MÍ (COMPLETA Y DETALLADA)            -->
     <!-- ===================================================== -->
-    <section class="window hidden" id="win-sobre-mi" style="top:14px;left:892px;width:430px;height:310px;">
+    <section class="window hidden" id="win-sobre-mi" style="top:20px;left:130px;width:680px;height:520px;">
       <div class="win-bar">
         <div class="win-controls">
           <button class="win-btn close" data-win="sobre-mi" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -205,42 +205,100 @@
           <button class="win-btn maximize" data-win="sobre-mi" title="Maximizar"><i class="fa-solid fa-expand"></i></button>
         </div>
         <span class="win-title"><i class="fa-solid fa-user"></i> Sobre mí · profile.md</span>
-        <div class="win-meta mono">ET5</div>
+        <div class="win-meta mono">EEST N°5 · Berazategui</div>
       </div>
-      <div class="win-body compact-body">
-        <div class="profile-head">
+      <div class="win-body compact-body about-full-body">
+        <div class="profile-head about-head">
           <div class="profile-avatar">IM</div>
-          <div>
-            <h3>Ian Monteroni</h3>
-            <p class="sub-role">Tecnicatura en Programación · Escuela Técnica N°5 de Berazategui</p>
+          <div class="about-head-info">
+            <div class="about-head-top">
+              <div>
+                <h3>Ian Monteroni</h3>
+                <p class="sub-role">Desarrollador Full-Stack · Tecnicatura en Programación (EEST N°5 de Berazategui)</p>
+              </div>
+              <a href="CV_Ian_Monteroni.pdf" target="_blank" rel="noopener" class="btn-live about-cv-btn"><i class="fa-solid fa-file-pdf"></i> Ver CV</a>
+            </div>
             <div class="mini-badges">
-              <span><i class="fa-solid fa-robot"></i> IA &amp; RAG</span>
-              <span><i class="fa-solid fa-layer-group"></i> Full-Stack</span>
-              <span><i class="fa-solid fa-cube"></i> 3D / WebGL</span>
+              <span><i class="fa-solid fa-layer-group"></i> Full-Stack Web</span>
+              <span><i class="fa-solid fa-database"></i> SQL &amp; Firebase</span>
+              <span><i class="fa-solid fa-microchip"></i> IoT · Arduino / ESP32</span>
+              <span><i class="fa-solid fa-location-dot"></i> Berazategui, AR</span>
             </div>
           </div>
         </div>
 
-        <p class="compact-text">
-          Desarrollo software combinando <strong>backends sólidos</strong>, <strong>asistentes de IA con voz y RAG</strong>, e <strong>interfaces visuales con identidad propia</strong>. En la Técnica 5 consolidé bases en arquitectura, bases de datos, redes y metodologías ágiles.
+        <p class="compact-text about-summary">
+          Soy estudiante avanzado de la <strong>Tecnicatura en Programación en la Escuela de Educación Secundaria Técnica N°5 de Berazategui</strong>, con más de <strong>3 años de formación práctica</strong> diseñando y construyendo aplicaciones web, sistemas de gestión, bases de datos y proyectos de automatización. Me enfoco en combinar <strong>backends sólidos</strong>, <strong>despliegues reales en la nube (Render / Firebase)</strong> e <strong>interfaces claras y fáciles de usar</strong>, siempre orientado a resolver necesidades reales con código ordenado y buenas prácticas.
         </p>
-
-        <div class="mini-timeline">
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div><strong>2026 · Web, Firebase &amp; Olimpiadas</strong> — Portfolio IM OS, CursosMi (Node/Mercado Pago/Render), Mis Notas (Firebase Firestore), prototipo Figma Turismo y sitios comerciales en Render.</div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div><strong>2024–2025 · Sistemas &amp; IoT (ET5)</strong> — Legajos Secretaría, sistema escolar CORONEL (PHP/MySQL), automatización PyME con Arduino/MQTT y apps Python/Tkinter.</div>
-          </div>
-        </div>
 
         <div class="stats-strip">
           <div class="st-box"><strong>3+</strong><span>Años dev</span></div>
           <div class="st-box"><strong>26</strong><span>Proyectos ET5</span></div>
-          <div class="st-box"><strong>14+</strong><span>Techs</span></div>
-          <div class="st-box"><strong>AR</strong><span>Berazategui</span></div>
+          <div class="st-box"><strong>22</strong><span>En Vivo Render</span></div>
+          <div class="st-box"><strong>14+</strong><span>Tecnologías</span></div>
+        </div>
+
+        <div class="about-grid-2">
+          <div class="about-card">
+            <h5><i class="fa-solid fa-graduation-cap"></i> Formación Académica &amp; Idiomas</h5>
+            <ul class="about-list">
+              <li><strong>Tecnicatura en Programación</strong> — EEST N°5 de Berazategui (En curso · 2026).</li>
+              <li><strong>Bases técnicas:</strong> Arquitectura cliente-servidor, Bases de Datos (SQLite, MySQL, Firestore), Redes, Electrónica/IoT, UML/DER y Metodologías Ágiles.</li>
+              <li><strong>Español:</strong> Nativo.</li>
+              <li><strong>Inglés:</strong> Lectura y escritura técnica (documentación, APIs y código).</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h5><i class="fa-solid fa-code-branch"></i> Especialidades &amp; Enfoque</h5>
+            <ul class="about-list">
+              <li><strong>Backend &amp; Datos:</strong> Node.js, Express, PHP, MySQL, SQLite3, Firebase Auth y Cloud Firestore con reglas de seguridad.</li>
+              <li><strong>Frontend &amp; UI/UX:</strong> HTML5, CSS3, JavaScript ES6+, diseño responsivo y prototipado interactivo en Figma.</li>
+              <li><strong>IoT &amp; Desktop:</strong> Arduino (C++), ESP32, protocolo MQTT, simulaciones Wokwi y Python/Tkinter.</li>
+              <li><strong>Producción:</strong> Git, GitHub, Docker y despliegues en Render.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <h5><i class="fa-solid fa-timeline"></i> Trayectoria Escolar &amp; Hitos (2024 – 2026)</h5>
+          <div class="mini-timeline">
+            <div class="tl-item">
+              <span class="tl-dot"></span>
+              <div><strong>2026 · Producción en la Nube, Firebase &amp; Olimpiadas</strong> — Despliegue de <strong>CursosMi</strong> en Render (Node.js, Mercado Pago, 10 videos en Drive y diplomas QR), <strong>Mis Notas</strong> en tiempo real con Firebase Firestore (roles Alumno/Profesor), <strong>Portfolio IM OS v2.6</strong>, prototipo <strong>Figma Turismo</strong> y sitios comerciales.</div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-dot"></span>
+              <div><strong>2025 · Sistemas Institucionales &amp; IoT Industrial</strong> — <strong>Legajos de Secretaría EEST N°5</strong> (Node.js), <strong>Sistema Escolar CORONEL</strong> (PHP + MySQL con roles), <strong>Automatización PyME Sustentable</strong> (Arduino + MQTT + Wokwi), <strong>Impresoras 3D El Tito</strong> y <strong>Cronometraje ESP32</strong>.</div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-dot"></span>
+              <div><strong>2024 · Fundamentos de Programación, Web &amp; Hardware</strong> — App de escritorio <strong>Agencia de Viajes</strong> (Python/Tkinter), juegos educativos en JS para muestras anuales, prácticas de ciberseguridad y firmware de control en Arduino.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-grid-2">
+          <div class="about-card">
+            <h5><i class="fa-solid fa-people-group"></i> Soft Skills &amp; Forma de Trabajo</h5>
+            <div class="soft-chips">
+              <span>Comunicación efectiva</span>
+              <span>Trabajo en equipo</span>
+              <span>Liderazgo</span>
+              <span>Resolución de problemas</span>
+              <span>Adaptabilidad</span>
+              <span>Proactividad</span>
+              <span>Documentación clara</span>
+              <span>Aprendizaje continuo</span>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <h5><i class="fa-solid fa-bullseye"></i> Objetivo &amp; Disponibilidad</h5>
+            <p class="about-mini-p">
+              Busco seguir creciendo en proyectos desafiantes de desarrollo web y software donde pueda aportar soluciones completas de punta a punta: desde el diseño de la interfaz y la base de datos hasta la puesta en producción y soporte. Disponible para prácticas profesionalizantes, proyectos freelance y equipos de desarrollo.
+            </p>
+          </div>
         </div>
       </div>
     </section>
