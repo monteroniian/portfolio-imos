@@ -872,10 +872,21 @@ const WIN_LABELS = {
   'contacto': 'Contacto'
 };
 
+function isMobileView() {
+  return window.innerWidth <= 1023;
+}
+
 function focusWindow(winId) {
   const el = document.getElementById(`win-${winId}`);
   if (!el) return;
   el.classList.remove('hidden');
+  if (isMobileView()) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    windows.forEach(w => w.classList.remove('active-win'));
+    el.classList.add('active-win');
+    syncDock();
+    return;
+  }
   zCounter += 1;
   el.style.zIndex = zCounter;
   windows.forEach(w => w.classList.remove('active-win'));
@@ -887,6 +898,15 @@ function focusWindow(winId) {
 function toggleWindow(winId) {
   const el = document.getElementById(`win-${winId}`);
   if (!el) return;
+  if (isMobileView()) {
+    if (winId === 'terminal' && !el.classList.contains('hidden')) {
+      el.classList.add('hidden');
+      syncDock();
+      return;
+    }
+    focusWindow(winId);
+    return;
+  }
   if (el.classList.contains('hidden')) {
     focusWindow(winId);
   } else if (el.classList.contains('active-win')) {
@@ -1057,17 +1077,30 @@ function applyTileLayout() {
   const desk = document.getElementById('desktop');
   const w = desk.clientWidth;
   const h = desk.clientHeight;
-  if (w < 860) return;
+  if (w < 1024) {
+    ['proyectos', 'sobre-mi', 'skills', 'contacto'].forEach(id => {
+      const el = document.getElementById(`win-${id}`);
+      if (el) {
+        el.classList.remove('hidden', 'maximized');
+        el.style.left = '';
+        el.style.top = '';
+        el.style.width = '';
+        el.style.height = '';
+      }
+    });
+    syncDock();
+    return;
+  }
 
   const leftColX = 94;
   const gap = 10;
   const availW = w - leftColX - 14;
-  const leftW = Math.round(availW * 0.62);
+  const leftW = Math.round(availW * 0.61);
   const rightW = availW - leftW - gap;
   const rightX = leftColX + leftW + gap;
-  const contactH = 98;
-  const projH = Math.max(360, h - contactH - 34);
-  const aboutH = Math.round((h - 34) * 0.52);
+  const contactH = Math.max(106, Math.min(120, Math.round(h * 0.16)));
+  const projH = Math.max(340, h - contactH - 34);
+  const aboutH = Math.round((h - 34) * 0.51);
   const skillsH = h - aboutH - 34;
 
   const setBox = (id, l, t, width, height, show = true) => {
