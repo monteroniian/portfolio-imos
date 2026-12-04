@@ -925,45 +925,147 @@ function syncDock() {
   });
 }
 
-// Dragging windows
+// Aero Snap preview element
+const desktopEl = document.getElementById('desktop');
+const snapPreview = document.createElement('div');
+snapPreview.id = 'snapPreview';
+desktopEl.appendChild(snapPreview);
+
+// GPU-accelerated agile dragging, Aero Snap, double-click maximize & rAF resizing
 windows.forEach(win => {
   const bar = win.querySelector('.win-bar');
   const winId = win.id.replace('win-', '');
 
-  win.addEventListener('mousedown', () => focusWindow(winId));
+  win.addEventListener('pointerdown', () => focusWindow(winId));
 
-  let dragging = false, offsetX = 0, offsetY = 0;
+  // Double-click titlebar to maximize / restore
+  bar.addEventListener('dblclick', e => {
+    if (e.target.closest('.win-btn') || isMobileView()) return;
+    win.classList.toggle('maximized');
+    focusWindow(winId);
+  });
 
-  bar.addEventListener('mousedown', e => {
-    if (e.target.closest('.win-btn') || win.classList.contains('maximized')) return;
-    dragging = true;
-    const rect = win.getBoundingClientRect();
-    const deskRect = document.getElementById('desktop').getBoundingClientRect();
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
+  bar.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('.win-btn') || isMobileView()) return;
+    e.preventDefault();
     focusWindow(winId);
 
+    const deskRect = desktopEl.getBoundingClientRect();
+
+    // Smoothly un-maximize under cursor if dragging a maximized window
+    if (win.classList.contains('maximized')) {
+      const ratioX = (e.clientX - deskRect.left) / deskRect.width;
+      win.classList.remove('maximized');
+      const restoredW = win.offsetWidth || 640;
+      const newLeft = Math.max(0, Math.min(e.clientX - deskRect.left - restoredW * ratioX, deskRect.width - 140));
+      win.style.left = `${newLeft}px`;
+      win.style.top = `8px`;
+    }
+
+    const startRect = win.getBoundingClientRect();
+    const startLeft = startRect.left - deskRect.left;
+    const startTop = startRect.top - deskRect.top;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    let curDx = 0;
+    let curDy = 0;
+    let rafId = null;
+    let snapZone = null;
+
+    win.classList.add('is-dragging');
+    document.body.classList.add('win-interacting');
+    try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+
+    function updateSnapPreview(clientX, clientY) {
+      const rx = clientX - deskRect.left;
+      const ry = clientY - deskRect.top;
+      const leftPad = 94;
+      const availW = deskRect.width - leftPad - 12;
+
+      if (ry <= 10) {
+        snapZone = 'max';
+        snapPreview.style.left = `${leftPad - 4}px`;
+        snapPreview.style.top = `6px`;
+        snapPreview.style.width = `${availW + 6}px`;
+        snapPreview.style.height = `${deskRect.height - 12}px`;
+        snapPreview.classList.add('visible');
+      } else if (rx <= 18) {
+        snapZone = 'left';
+        snapPreview.style.left = `${leftPad}px`;
+        snapPreview.style.top = `10px`;
+        snapPreview.style.width = `${Math.round(availW / 2) - 5}px`;
+        snapPreview.style.height = `${deskRect.height - 20}px`;
+        snapPreview.classList.add('visible');
+      } else if (rx >= deskRect.width - 18) {
+        snapZone = 'right';
+        const halfW = Math.round(availW / 2) - 5;
+        snapPreview.style.left = `${leftPad + halfW + 10}px`;
+        snapPreview.style.top = `10px`;
+        snapPreview.style.width = `${availW - halfW - 10}px`;
+        snapPreview.style.height = `${deskRect.height - 20}px`;
+        snapPreview.classList.add('visible');
+      } else {
+        snapZone = null;
+        snapPreview.classList.remove('visible');
+      }
+    }
+
+    function applyDragFrame() {
+      rafId = null;
+      win.style.transform = `translate3d(${curDx}px, ${curDy}px, 0)`;
+    }
+
     function onMove(ev) {
-      if (!dragging) return;
-      let nx = ev.clientX - deskRect.left - offsetX;
-      let ny = ev.clientY - deskRect.top - offsetY;
-      nx = Math.max(0, Math.min(nx, deskRect.width - 120));
-      ny = Math.max(0, Math.min(ny, deskRect.height - 40));
-      win.style.left = `${nx}px`;
-      win.style.top = `${ny}px`;
+      const rawLeft = startLeft + (ev.clientX - startX);
+      const rawTop = startTop + (ev.clientY - startY);
+      const clampedLeft = Math.max(-startRect.width + 140, Math.min(rawLeft, deskRect.width - 120));
+      const clampedTop = Math.max(0, Math.min(rawTop, deskRect.height - 36));
+      curDx = clampedLeft - startLeft;
+      curDy = clampedTop - startTop;
+      updateSnapPreview(ev.clientX, ev.clientY);
+      if (!rafId) rafId = requestAnimationFrame(applyDragFrame);
     }
 
     function onUp() {
-      dragging = false;
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      win.classList.remove('is-dragging');
+      document.body.classList.remove('win-interacting');
+      snapPreview.classList.remove('visible');
+      win.style.transform = '';
+
+      const leftPad = 94;
+      const availW = deskRect.width - leftPad - 12;
+      if (snapZone === 'max') {
+        win.classList.add('maximized');
+      } else if (snapZone === 'left') {
+        win.classList.remove('maximized');
+        win.style.left = `${leftPad}px`;
+        win.style.top = `10px`;
+        win.style.width = `${Math.round(availW / 2) - 5}px`;
+        win.style.height = `${deskRect.height - 20}px`;
+      } else if (snapZone === 'right') {
+        const halfW = Math.round(availW / 2) - 5;
+        win.classList.remove('maximized');
+        win.style.left = `${leftPad + halfW + 10}px`;
+        win.style.top = `10px`;
+        win.style.width = `${availW - halfW - 10}px`;
+        win.style.height = `${deskRect.height - 20}px`;
+      } else {
+        win.style.left = `${Math.round(startLeft + curDx)}px`;
+        win.style.top = `${Math.round(startTop + curDy)}px`;
+      }
+
+      bar.removeEventListener('pointermove', onMove);
+      bar.removeEventListener('pointerup', onUp);
+      bar.removeEventListener('pointercancel', onUp);
     }
 
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
+    bar.addEventListener('pointermove', onMove);
+    bar.addEventListener('pointerup', onUp);
+    bar.addEventListener('pointercancel', onUp);
   });
 
-  // Resizing windows by dragging edges or corners (right, bottom, left, bottom-right, bottom-left)
+  // rAF-throttled pointer resizing on edges & corners
   const dirs = ['e', 's', 'w', 'se', 'sw'];
   dirs.forEach(dir => {
     const handle = document.createElement('div');
@@ -971,13 +1073,13 @@ windows.forEach(win => {
     handle.title = 'Arrastrá para cambiar el tamaño';
     win.appendChild(handle);
 
-    handle.addEventListener('mousedown', e => {
-      if (win.classList.contains('maximized')) return;
+    handle.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || win.classList.contains('maximized') || isMobileView()) return;
       e.preventDefault();
       e.stopPropagation();
       focusWindow(winId);
 
-      const deskRect = document.getElementById('desktop').getBoundingClientRect();
+      const deskRect = desktopEl.getBoundingClientRect();
       const startX = e.clientX;
       const startY = e.clientY;
       const startRect = win.getBoundingClientRect();
@@ -985,39 +1087,55 @@ windows.forEach(win => {
       const startH = startRect.height;
       const startL = startRect.left - deskRect.left;
       const startT = startRect.top - deskRect.top;
-      const minW = winId === 'proyectos' ? 480 : 300;
-      const minH = winId === 'proyectos' ? 300 : 140;
+      const minW = winId === 'proyectos' ? 460 : 280;
+      const minH = winId === 'proyectos' ? 280 : 120;
+      let latestEv = null;
+      let rRaf = null;
 
-      function onResize(ev) {
-        const dx = ev.clientX - startX;
-        const dy = ev.clientY - startY;
+      win.classList.add('is-resizing');
+      document.body.classList.add('win-interacting');
+      try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+
+      function applyResizeFrame() {
+        rRaf = null;
+        if (!latestEv) return;
+        const dx = latestEv.clientX - startX;
+        const dy = latestEv.clientY - startY;
 
         if (dir.includes('e')) {
           const maxW = deskRect.width - startL - 6;
-          const nw = Math.max(minW, Math.min(startW + dx, maxW));
-          win.style.width = `${nw}px`;
+          win.style.width = `${Math.round(Math.max(minW, Math.min(startW + dx, maxW)))}px`;
         }
         if (dir.includes('s')) {
           const maxH = deskRect.height - startT - 6;
-          const nh = Math.max(minH, Math.min(startH + dy, maxH));
-          win.style.height = `${nh}px`;
+          win.style.height = `${Math.round(Math.max(minH, Math.min(startH + dy, maxH)))}px`;
         }
         if (dir.includes('w')) {
           const maxLeftDelta = startW - minW;
           const minLeftDelta = -startL + 6;
           const clampedDx = Math.max(minLeftDelta, Math.min(dx, maxLeftDelta));
-          win.style.left = `${startL + clampedDx}px`;
-          win.style.width = `${startW - clampedDx}px`;
+          win.style.left = `${Math.round(startL + clampedDx)}px`;
+          win.style.width = `${Math.round(startW - clampedDx)}px`;
         }
       }
 
-      function onUp() {
-        window.removeEventListener('mousemove', onResize);
-        window.removeEventListener('mouseup', onUp);
+      function onResize(ev) {
+        latestEv = ev;
+        if (!rRaf) rRaf = requestAnimationFrame(applyResizeFrame);
       }
 
-      window.addEventListener('mousemove', onResize);
-      window.addEventListener('mouseup', onUp);
+      function onUp() {
+        if (rRaf) { cancelAnimationFrame(rRaf); rRaf = null; }
+        win.classList.remove('is-resizing');
+        document.body.classList.remove('win-interacting');
+        handle.removeEventListener('pointermove', onResize);
+        handle.removeEventListener('pointerup', onUp);
+        handle.removeEventListener('pointercancel', onUp);
+      }
+
+      handle.addEventListener('pointermove', onResize);
+      handle.addEventListener('pointerup', onUp);
+      handle.addEventListener('pointercancel', onUp);
     });
   });
 });
