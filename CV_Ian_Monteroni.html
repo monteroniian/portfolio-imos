@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV · Ian Monteroni — Full-Stack &amp; AI Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      color: #111111;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @media screen {
+      html {
+        background: #e5e7eb;
+        padding: 24px 12px 40px 12px;
+      }
+      .cv-page {
+        margin: 0 auto;
+        box-shadow: 0 8px 32px rgba(15, 23, 42, 0.16);
+      }
+    }
+
+    .cv-page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .cv-header {
+      padding: 10mm 14mm 5.5mm 14mm;
+      border-bottom: 1.6pt solid #111111;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10mm;
+      margin-bottom: 3.5mm;
+    }
+
+    .name-block {
+      flex: 0 0 50%;
+    }
+
+    .name-block h1 {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 34pt;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 2.5mm;
+    }
+
+    .name-block .role {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 11pt;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .contact-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+      padding-top: 0.5mm;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 3.5mm;
+      text-decoration: none;
+      color: #111111;
+      font-size: 9.3pt;
+      font-weight: 500;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .contact-item:hover {
+      text-decoration: underline;
+    }
+
+    .contact-icon {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .summary {
+      font-size: 9.4pt;
+      line-height: 1.44;
+      color: #1a1a1a;
+      font-weight: 400;
+    }
+
+    /* ===== MAIN 2-COLUMN GRID ===== */
+    .cv-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      border-bottom: 1.6pt solid #111111;
+    }
+
+    .col-left {
+      padding: 5.5mm 9mm 5mm 14mm;
+      border-right: 1.6pt solid #111111;
+    }
+
+    .col-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .right-top {
+      padding: 5.5mm 14mm 5mm 8.5mm;
+      border-bottom: 1.6pt solid #111111;
+    }
+
+    .right-bottom {
+      padding: 5.5mm 14mm 5mm 8.5mm;
+      flex: 1;
+    }
+
+    /* ===== BOTTOM 2-COLUMN GRID ===== */
+    .cv-bottom {
+      display: grid;
+      grid-template-columns: 60% 40%;
+      min-height: 37mm;
+    }
+
+    .bottom-left {
+      padding: 5.5mm 9mm 7mm 14mm;
+      border-right: 1.6pt solid #111111;
+    }
+
+    .bottom-right {
+      padding: 5.5mm 14mm 7mm 8.5mm;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h2.sec-title {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 14.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      color: #111111;
+      margin-bottom: 3.2mm;
+    }
+
+    .exp-group {
+      margin-bottom: 3.8mm;
+    }
+
+    .exp-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-heading {
+      font-size: 10.2pt;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 1.8mm;
+    }
+
+    ul.cv-list {
+      list-style: disc;
+      padding-left: 4.5mm;
+    }
+
+    ul.cv-list li {
+      font-size: 9pt;
+      line-height: 1.38;
+      color: #1a1a1a;
+      margin-bottom: 1.7mm;
+    }
+
+    ul.cv-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-link {
+      color: #111111;
+      text-decoration: none;
+      font-size: 8.5pt;
+      word-break: break-all;
+    }
+
+    .proj-link:hover {
+      text-decoration: underline;
+    }
+
+    ul.skill-list {
+      list-style: disc;
+      padding-left: 4.8mm;
+    }
+
+    ul.skill-list li {
+      font-size: 9.5pt;
+      line-height: 1.44;
+      color: #1a1a1a;
+      margin-bottom: 1.2mm;
+    }
+
+    ul.skill-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-meta {
+      display: block;
+      font-size: 8.8pt;
+      color: #3f3f46;
+      margin-top: 0.6mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-page">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="cv-header">
+      <div class="header-top">
+        <div class="name-block">
+          <h1>IAN<br />MONTERONI</h1>
+          <div class="role">FULL-STACK &amp; AI DEVELOPER</div>
+        </div>
+
+        <div class="contact-list">
+          <a class="contact-item" href="https://github.com/monteroniian" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#181717">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </span>
+            <span>https://github.com/monteroniian</span>
+          </a>
+
+          <a class="contact-item" href="https://www.linkedin.com/in/ian-monteroni-7520b5384/" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect width="24" height="24" rx="3.5" fill="#0A66C2"/>
+                <path fill="#FFFFFF" d="M6.94 8.5H4.1V18h2.84V8.5zM5.52 4.1a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3zM19.9 12.42c0-2.8-1.5-4.1-3.5-4.1-1.61 0-2.34.89-2.74 1.51V8.5h-2.84c.04.8 0 9.5 0 9.5h2.84v-5.3c0-.28.02-.57.1-.77.23-.57.75-1.15 1.62-1.15 1.14 0 1.6.87 1.6 2.15V18H19.9v-5.58z"/>
+              </svg>
+            </span>
+            <span>https://www.linkedin.com/in/ian-monteroni-7520b5384/</span>
+          </a>
+
+          <a class="contact-item" href="mailto:monteroniian3@gmail.com">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#181717">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            <span>monteroniian3@gmail.com</span>
+          </a>
+
+          <a class="contact-item" href="https://wa.me/541158959978" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#181717">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+              </svg>
+            </span>
+            <span>+54 11 5895-9978 · Berazategui, Buenos Aires</span>
+          </a>
+
+          <a class="contact-item" href="https://ian-monteroni-portfolio.onrender.com/" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#181717">
+                <path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-10-2h4v2h-4V5zm10 14H4v-6h6v1.5h4V13h6v6z"/>
+              </svg>
+            </span>
+            <span>https://ian-monteroni-portfolio.onrender.com/</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="summary">
+        Desarrollador Full-Stack e IA con más de 3 años de formación práctica en diseño y desarrollo de aplicaciones web, backends escalables y asistentes de inteligencia artificial. Sólida base en JavaScript, Python, Node.js, bases de datos SQL/vectoriales y metodologías ágiles. Proactivo, orientado a la arquitectura limpia y a brindar soluciones concretas para necesidades reales.
+      </p>
+    </header>
+
+    <!-- ==================== MIDDLE SECTION ==================== -->
+    <main class="cv-main">
+      <!-- LEFT: EXPERIENCIA Y PROYECTOS -->
+      <section class="col-left">
+        <h2 class="sec-title">EXPERIENCIA Y PROYECTOS</h2>
+
+        <div class="exp-group">
+          <div class="exp-heading">Proyectos Destacados · IA, Full-Stack &amp; 3D (2026)</div>
+          <ul class="cv-list">
+            <li>
+              <strong>CursosMi — Plataforma Educativa LMS Full-Stack</strong><br />
+              <a class="proj-link" href="https://github.com/monteroniian/cursosmi-plataforma">(https://github.com/monteroniian/cursosmi-plataforma)</a><br />
+              Desarrollo con Node.js, Express, SQLite3, autenticación segura (bcrypt/Helmet), pagos con Mercado Pago y despliegue Docker.
+            </li>
+            <li>
+              <strong>J.A.R.V.I.S. AI Assistant — Asistente de Voz + HUD</strong><br />
+              <a class="proj-link" href="https://github.com/monteroniian/jarvis-ai-assistant">(https://github.com/monteroniian/jarvis-ai-assistant)</a><br />
+              Asistente multimodal en Python con Gemini API, síntesis de voz Piper TTS + RVC ONNX, Spotify API e interfaz HUD web.
+            </li>
+            <li>
+              <strong>Flow — Agente Conversacional RAG de Psicología</strong><br />
+              <a class="proj-link" href="https://github.com/monteroniian/flow-rag-assistant">(https://github.com/monteroniian/flow-rag-assistant)</a><br />
+              Pipeline de IA local con FastAPI, LangChain, ChromaDB, Ollama (Phi-3) y generación de voz con Kokoro TTS.
+            </li>
+            <li>
+              <strong>Portfolio Personal IM OS v2.6</strong><br />
+              <a class="proj-link" href="https://ian-monteroni-portfolio.onrender.com/">(https://ian-monteroni-portfolio.onrender.com/)</a><br />
+              Escritorio web interactivo con gestor de ventanas arrastrables, terminal bash simulada y explorador de 31 proyectos.
+            </li>
+          </ul>
+        </div>
+
+        <div class="exp-group">
+          <div class="exp-heading">Desarrollo Web, Sistemas &amp; IoT · EEST N°5 (2024 - 2026)</div>
+          <ul class="cv-list">
+            <li>
+              Diseño y desarrollo de más de 25 sitios y aplicaciones web responsivas (HTML5, CSS3, JavaScript ES6+, Three.js WebGL y prototipado UI/UX en Figma).
+            </li>
+            <li>
+              Construcción de sistemas de gestión institucional y comercial con PHP, MySQL, SQLite y Python (Sistema Escolar CORONEL, Legajos de Secretaría).
+            </li>
+            <li>
+              Automatización de procesos e integración de hardware IoT con Arduino, ESP32 y protocolo MQTT.
+            </li>
+            <li>
+              Documentación técnica de software (UML, DER, requisitos funcionales) y control de versiones con Git y GitHub.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIGHT: HABILIDADES & SOFT SKILLS -->
+      <aside class="col-right">
+        <section class="right-top">
+          <h2 class="sec-title">HABILIDADES</h2>
+          <ul class="skill-list">
+            <li>JavaScript (ES6+)</li>
+            <li>Python / FastAPI</li>
+            <li>Node.js / Express</li>
+            <li>HTML5 / CSS3</li>
+            <li>IA, Gemini API &amp; RAG</li>
+            <li>LangChain / Ollama / ChromaDB</li>
+            <li>SQL (MySQL / SQLite3)</li>
+            <li>PHP</li>
+            <li>Docker &amp; Git / GitHub</li>
+            <li>Three.js / WebGL</li>
+            <li>Arduino / ESP32 / MQTT</li>
+            <li>UI/UX Design (Figma)</li>
+          </ul>
+        </section>
+
+        <section class="right-bottom">
+          <h2 class="sec-title">SOFT SKILLS</h2>
+          <ul class="skill-list">
+            <li>Comunicación efectiva</li>
+            <li>Trabajo en equipo</li>
+            <li>Liderazgo</li>
+            <li>Resolución de problemas</li>
+            <li>Adaptabilidad</li>
+            <li>Proactividad</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ==================== BOTTOM SECTION ==================== -->
+    <footer class="cv-bottom">
+      <section class="bottom-left">
+        <h2 class="sec-title">EDUCACIÓN</h2>
+        <ul class="cv-list">
+          <li>
+            <strong>Tecnicatura en Programación</strong>
+            <span class="edu-meta">Escuela de Educación Secundaria Técnica N°5 de Berazategui (En curso · 2026)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bottom-right">
+        <h2 class="sec-title">IDIOMAS</h2>
+        <ul class="skill-list">
+          <li>Español (Nativo)</li>
+          <li>Inglés (Lectura y escritura técnica)</li>
+        </ul>
+      </section>
+    </footer>
+
+  </div>
+</body>
+</html>
